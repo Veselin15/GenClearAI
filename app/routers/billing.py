@@ -50,7 +50,22 @@ async def create_checkout(
     else:
         kwargs["customer_email"] = user.email
 
-    session = stripe.checkout.Session.create(**kwargs)
+    try:
+        session = stripe.checkout.Session.create(**kwargs)
+    except stripe.error.InvalidRequestError as e:
+        # A stored customer id can go stale (e.g. it belonged to test mode and
+        # the key switched to live, or the customer was deleted in Stripe).
+        # Drop it and retry once against a fresh customer_email instead of 500ing.
+        if user.stripe_customer_id and "No such customer" in str(e):
+            log.warning("Stale Stripe customer %s for user %s — clearing and retrying", user.stripe_customer_id, user.id)
+            user.stripe_customer_id = None
+            await db.commit()
+            kwargs.pop("customer", None)
+            kwargs["customer_email"] = user.email
+            session = stripe.checkout.Session.create(**kwargs)
+        else:
+            raise HTTPException(502, "billing provider rejected the request") from e
+
     return {"url": session.url}
 
 
