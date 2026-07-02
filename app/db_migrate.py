@@ -18,6 +18,10 @@ _PATCHES = [
   "ALTER TABLE users ADD COLUMN IF NOT EXISTS stripe_customer_id VARCHAR(64)",
   "ALTER TABLE users ADD COLUMN IF NOT EXISTS stripe_subscription_id VARCHAR(64)",
   "UPDATE users SET is_active = true WHERE is_active IS NULL",
+  # Hot-path indexes: sha256 is probed on every upload (result cache), and the
+  # dashboard lists jobs by (user_id, created_at) every few seconds.
+  "CREATE INDEX IF NOT EXISTS ix_jobs_sha256 ON jobs (sha256)",
+  "CREATE INDEX IF NOT EXISTS ix_jobs_user_created ON jobs (user_id, created_at)",
 ]
 
 

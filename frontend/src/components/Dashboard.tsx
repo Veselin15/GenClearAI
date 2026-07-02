@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Job, User } from "@/lib/types";
 import {
@@ -32,6 +31,7 @@ import { PageHeader } from "./PageHeader";
 import { CardTitle } from "./CardTitle";
 import { ProcessingTheatre } from "./ProcessingTheatre";
 import { UploadZone } from "./UploadZone";
+import { UpgradeCard } from "./UpgradeCard";
 import type { UserSummary } from "@/lib/types";
 
 type JobFilter = "all" | "active" | "done";
@@ -363,12 +363,9 @@ export function Dashboard({ initialUser }: { initialUser: User }) {
                   </div>
                 )}
               </form>
-              {noCredits && (
-                <p className="muted" style={{ marginTop: 12, fontSize: ".88rem" }}>
-                  Out of credits. <Link href="/account" className="link-accent">Upgrade to Pro</Link> or come back tomorrow for a free one.
-                </p>
-              )}
             </div>
+
+            {noCredits && <UpgradeCard />}
 
             <div className="card">
               <CardTitle title="Credits" icon="◈" />

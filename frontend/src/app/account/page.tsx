@@ -18,7 +18,7 @@ export default function AccountPage() {
   const [user, setUser] = useState<User | null>(null);
   const [apiKey, setApiKey] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
-  const [upgradeYearly, setUpgradeYearly] = useState(false);
+  const [upgradeYearly, setUpgradeYearly] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -33,6 +33,15 @@ export default function AccountPage() {
       .catch(() => { window.location.href = "/login"; })
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    // Stripe checkout lands back here with ?upgraded=1.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("upgraded") === "1") {
+      toast("Welcome to Pro! 🎉 Unlimited videos and priority queue are live.", "ok");
+      window.history.replaceState(null, "", "/account");
+    }
+  }, [toast]);
 
   if (loading || !user) {
     return (

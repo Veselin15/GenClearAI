@@ -1,4 +1,7 @@
 """Queue ETA estimates and priority helpers."""
+from dataclasses import dataclass
+from datetime import datetime
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -62,6 +65,49 @@ async def estimate_wait_sec(db: AsyncSession, job: Job) -> int | None:
     ahead = await jobs_ahead(db, job)
     avg = await avg_processing_sec(db)
     return int(ahead * avg)
+
+
+@dataclass
+class QueueSnapshot:
+    """One-shot view of the queue so many jobs can be enriched without
+    re-querying per job (the dashboard polls the job list every few seconds)."""
+
+    pending: list[tuple[int, datetime]]  # (priority, created_at) of every pending job
+    processing: int
+    avg_sec: float
+
+    def jobs_ahead(self, job: Job) -> int:
+        ahead = sum(
+            1
+            for prio, created in self.pending
+            if prio > job.priority or (prio == job.priority and created < job.created_at)
+        )
+        return ahead + self.processing
+
+    def eta_sec(self, job: Job) -> int:
+        return int(self.jobs_ahead(job) * self.avg_sec)
+
+
+async def queue_snapshot(db: AsyncSession) -> QueueSnapshot:
+    """Three fixed queries regardless of how many jobs are being listed.
+
+    The pending set is small by design (single worker + per-user pending cap),
+    so materializing it is cheaper than a COUNT round-trip per listed job.
+    """
+    rows = (
+        await db.execute(
+            select(Job.priority, Job.created_at).where(Job.status == JobStatus.pending)
+        )
+    ).all()
+    processing = await db.scalar(
+        select(func.count()).select_from(Job).where(Job.status == JobStatus.processing)
+    )
+    avg = await avg_processing_sec(db)
+    return QueueSnapshot(
+        pending=[(r[0], r[1]) for r in rows],
+        processing=processing or 0,
+        avg_sec=avg,
+    )
 
 
 async def queue_depth(db: AsyncSession) -> int:

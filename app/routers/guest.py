@@ -33,7 +33,7 @@ from ..rate_limit import rate_limit_ip
 from ..redis_bus import channel
 from ..routers.jobs import (
     _CHUNK,
-    _enrich_job,
+    _enrich_jobs,
     _stream_object,
     _with_links,
     sanitize_filename,
@@ -215,8 +215,8 @@ async def get_guest_job(
         raise HTTPException(401, "guest session required")
     job = await _get_guest_job(db, job_id, guest_id)
     base = _with_links(JobOut.model_validate(job), job, guest=True)
-    enriched = await _enrich_job(db, job, base)
-    data = enriched.model_dump()
+    await _enrich_jobs(db, [(job, base)])
+    data = base.model_dump()
     data["requires_registration"] = (
         await _guest_job_count(db, guest_id) >= settings.guest_jobs_limit
     )

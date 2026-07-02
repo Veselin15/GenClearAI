@@ -31,7 +31,7 @@ from ..auth import COOKIE_NAME, current_user, user_id_from_token
 from ..config import get_settings
 from ..db import AsyncSessionLocal, get_db
 from ..models import TERMINAL_STATUSES, Job, JobStatus, Plan, User
-from ..queue_util import estimate_wait_sec, job_priority, jobs_ahead
+from ..queue_util import estimate_wait_sec, job_priority, queue_snapshot
 from ..rate_limit import check_rate_limit
 from ..redis_bus import channel
 from ..schemas import JobCreateResponse, JobOut
@@ -84,16 +84,16 @@ async def _get_owned(db: AsyncSession, job_id: uuid.UUID, user: User) -> Job:
     return job
 
 
-async def _queue_position(db: AsyncSession, job: Job) -> int:
-    ahead = await jobs_ahead(db, job)
-    return ahead + 1
-
-
-async def _enrich_job(db: AsyncSession, job: Job, out: JobOut) -> JobOut:
-    if job.status == JobStatus.pending:
-        out.queue_position = await _queue_position(db, job)
-        out.eta_sec = await estimate_wait_sec(db, job)
-    return out
+async def _enrich_jobs(db: AsyncSession, pairs: list[tuple[Job, JobOut]]) -> None:
+    """Attach queue position + ETA to pending jobs using one queue snapshot
+    (fixed query count no matter how many jobs are listed)."""
+    if not any(job.status == JobStatus.pending for job, _ in pairs):
+        return
+    snap = await queue_snapshot(db)
+    for job, out in pairs:
+        if job.status == JobStatus.pending:
+            out.queue_position = snap.jobs_ahead(job) + 1
+            out.eta_sec = snap.eta_sec(job)
 
 
 def _with_links(out: JobOut, job: Job, *, guest: bool = False) -> JobOut:
@@ -277,11 +277,9 @@ async def list_jobs(
         .limit(min(limit, 100))
         .offset(offset)
     )
-    jobs_out = []
-    for j in res.scalars():
-        out = _with_links(JobOut.model_validate(j), j)
-        jobs_out.append(await _enrich_job(db, j, out))
-    return jobs_out
+    pairs = [(j, _with_links(JobOut.model_validate(j), j)) for j in res.scalars()]
+    await _enrich_jobs(db, pairs)
+    return [out for _, out in pairs]
 
 
 @router.get("/jobs/{job_id}", response_model=JobOut)
@@ -292,7 +290,8 @@ async def get_job(
 ):
     job = await _get_owned(db, job_id, user)
     out = _with_links(JobOut.model_validate(job), job)
-    return await _enrich_job(db, job, out)
+    await _enrich_jobs(db, [(job, out)])
+    return out
 
 
 @router.delete("/jobs/{job_id}", status_code=204)
