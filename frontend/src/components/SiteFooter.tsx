@@ -36,8 +36,10 @@ export function SiteFooter() {
         </div>
         <div className="footer-links">
           <strong className="lp-footer-heading">Legal</strong>
-          <span className="muted">Files auto-delete after 48h</span>
-          <span className="muted">Isolated processing sandbox</span>
+          <Link href="/terms">Terms of Service</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/cookies">Cookie Policy</Link>
+          <Link href="/refund-policy">Refund Policy</Link>
           <a href="https://github.com/allenk/VeoWatermarkRemover" target="_blank" rel="noopener noreferrer">
             Open-source engine
           </a>

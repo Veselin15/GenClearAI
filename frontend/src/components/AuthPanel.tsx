@@ -71,6 +71,13 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
             {mode === "login" ? "Sign in to continue cleaning clips." : "3 monthly credits — no card needed."}
           </p>
           <GoogleAuthButton label={mode === "register" ? "Sign up with Google" : "Sign in with Google"} />
+          {mode === "register" && (
+            <p className="auth-legal-note muted" style={{ marginTop: 10 }}>
+              By continuing you agree to our{" "}
+              <Link href="/terms" className="link-accent">Terms</Link> and{" "}
+              <Link href="/privacy" className="link-accent">Privacy Policy</Link>.
+            </p>
+          )}
           <AuthDivider />
           <form onSubmit={onSubmit} noValidate>
             {mode === "register" && (
@@ -112,6 +119,13 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
               {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create free account"}
             </button>
           </form>
+          {mode === "register" && (
+            <p className="auth-legal-note muted">
+              By creating an account you agree to our{" "}
+              <Link href="/terms" className="link-accent">Terms of Service</Link> and{" "}
+              <Link href="/privacy" className="link-accent">Privacy Policy</Link>.
+            </p>
+          )}
           <p className="auth-foot">
             {mode === "login" ? (
               <>No account? <Link href="/register" className="link-accent">Create one free</Link></>
