@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "2 July 2026";
+const LAST_UPDATED = "3 July 2026";
 
 export default function PrivacyPage() {
   return (
@@ -25,15 +25,15 @@ export default function PrivacyPage() {
 
       <p>
         This Privacy Policy explains what data {SITE_NAME}, operated by{" "}
-        <strong>[YOUR LEGAL ENTITY NAME]</strong> (&quot;we&quot;, &quot;us&quot;), collects when you use
+        <strong>Veselin Veselinov</strong> (&quot;we&quot;, &quot;us&quot;), collects when you use
         our watermark-removal service, why we collect it, and the choices you have. It should be read
         together with our <Link href="/terms">Terms of Service</Link>.
       </p>
 
       <h2 id="controller">1. Who is responsible for your data</h2>
       <p>
-        <strong>[YOUR LEGAL ENTITY NAME]</strong>, located in{" "}
-        <strong>[YOUR COUNTRY / ADDRESS]</strong>, is the data controller for the personal data described
+        <strong>Veselin Veselinov</strong>, an individual based in{" "}
+        <strong>Dobrich, Bulgaria</strong>, is the data controller for the personal data described
         below. Contact us at <a href="mailto:privacy@genclear.net">privacy@genclear.net</a> for any
         privacy question or request.
       </p>

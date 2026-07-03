@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "2 July 2026";
+const LAST_UPDATED = "3 July 2026";
 
 export default function TermsPage() {
   return (
@@ -24,9 +24,9 @@ export default function TermsPage() {
 
       <p>
         These Terms of Service (&quot;Terms&quot;) govern your access to and use of {SITE_NAME}{" "}
-        (the &quot;Service&quot;), operated by <strong>[YOUR LEGAL ENTITY NAME]</strong>, a
-        <strong> [company / sole proprietorship]</strong> based in{" "}
-        <strong>[YOUR COUNTRY / JURISDICTION]</strong> (&quot;we&quot;, &quot;us&quot;). By creating an
+        (the &quot;Service&quot;), operated by <strong>Veselin Veselinov</strong>, an
+        <strong> individual</strong> based in{" "}
+        <strong>Dobrich, Bulgaria</strong> (&quot;we&quot;, &quot;us&quot;). By creating an
         account, uploading a file, or otherwise using the Service, you agree to these Terms and to our{" "}
         <Link href="/privacy">Privacy Policy</Link>. If you do not agree, do not use the Service.
       </p>
@@ -145,7 +145,7 @@ export default function TermsPage() {
         indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits,
         or business, arising from your use of the Service. Our total liability for any claim relating to
         the Service is limited to the amount you paid us in the 12 months before the claim arose, or{" "}
-        <strong>[€100 / a fixed cap of your choice]</strong>, whichever is greater. This section does not
+        <strong>€50</strong>, whichever is greater. This section does not
         limit liability that cannot be limited under applicable law (for example, liability for death,
         personal injury, or fraud).
       </p>
@@ -166,10 +166,10 @@ export default function TermsPage() {
 
       <h2 id="law">14. Governing law and disputes</h2>
       <p>
-        These Terms are governed by the laws of <strong>[YOUR GOVERNING LAW / COUNTRY]</strong>, without
+        These Terms are governed by the laws of <strong>Bulgaria</strong>, without
         regard to conflict-of-law principles, unless a mandatory consumer-protection law of your country
         of residence grants you additional rights or a different forum. Any dispute will be resolved in
-        the courts of <strong>[YOUR JURISDICTION / VENUE]</strong>, subject to any mandatory consumer
+        the courts of <strong>Bulgaria</strong>, subject to any mandatory consumer
         rights you have to bring proceedings in your own country.
       </p>
 
