@@ -23,6 +23,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-links">
           <strong className="lp-footer-heading">Guides</strong>
+          <Link href="/guides/veo-watermark-remove">Veo watermark remove</Link>
           <Link href="/guides/gemini-video-watermark-remove">Gemini video watermark remove</Link>
           <Link href="/guides/clean-plates-from-ai-video">Clean plates from AI video</Link>
           <Link href="/guides/remove-ai-video-artifacts">Remove AI artifacts</Link>
