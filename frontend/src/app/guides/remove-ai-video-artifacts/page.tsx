@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
+import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title: "Remove AI Video Artifacts",
@@ -54,6 +55,8 @@ export default function RemoveArtifactsGuidePage() {
             <p>
               Pro and Agency tiers include priority queue processing, REST API access for pipeline integration, and a strict 0-hour data retention policy — files are purged immediately after download for client privacy.
             </p>
+
+            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? ""} className="guide-ad" />
 
             <div className="guide-cta card">
               <h3 style={{ marginTop: 0 }}>See the difference instantly</h3>

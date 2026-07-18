@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
+import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title: "Gemini Video Watermark Remove — How-To Guide",
@@ -64,6 +65,8 @@ export default function GeminiWatermarkGuidePage() {
               <li><strong>Every frame cleaned</strong> — no flicker or temporal artifacts</li>
               <li><strong>Free to start</strong> — one anonymous clean, no login required</li>
             </ul>
+
+            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? ""} className="guide-ad" />
 
             <div className="guide-cta card">
               <h3 style={{ marginTop: 0 }}>Remove your Gemini watermark now</h3>

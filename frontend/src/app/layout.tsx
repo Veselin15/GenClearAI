@@ -10,6 +10,8 @@ export const viewport: Viewport = {
   themeColor: "#0a0e13",
 };
 
+const ADSENSE_CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -51,6 +53,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  ...(ADSENSE_CLIENT_ID && {
+    other: { "google-adsense-account": ADSENSE_CLIENT_ID },
+  }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -59,6 +64,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {ADSENSE_CLIENT_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>

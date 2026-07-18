@@ -12,6 +12,8 @@ services:
       dockerfile: Dockerfile.web
       args:
         NEXT_PUBLIC_SITE_URL: https://${DOMAIN:-genclear.net}
+        NEXT_PUBLIC_ADSENSE_CLIENT_ID: ${NEXT_PUBLIC_ADSENSE_CLIENT_ID:-}
+        NEXT_PUBLIC_ADSENSE_SLOT_GUIDE: ${NEXT_PUBLIC_ADSENSE_SLOT_GUIDE:-}
 
   caddy:
     volumes:

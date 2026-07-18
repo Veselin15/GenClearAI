@@ -1591,6 +1591,7 @@ a.link-accent { transition: color .15s; }
   border-radius: 16px; border: 1px solid rgba(20, 184, 166, 0.35);
   background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(2, 132, 199, 0.04));
 }
+.guide-ad { margin: 32px 0; min-height: 0; }
 
 /* Scrollbar styling (Webkit) */
 ::-webkit-scrollbar { width: 8px; height: 8px; }

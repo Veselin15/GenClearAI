@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
+import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title: "Automate After Effects Content-Aware Fill for AI Video",
@@ -57,6 +58,8 @@ export default function ContentAwareFillGuidePage() {
             <p>
               Download a clean MP4 and drop it directly into Premiere Pro, DaVinci Resolve, or Final Cut. Pro users get API access to automate this step in agency pipelines.
             </p>
+
+            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? ""} className="guide-ad" />
 
             <div className="guide-cta card">
               <h3 style={{ marginTop: 0 }}>Replace hours of masking</h3>
