@@ -18,8 +18,10 @@ export function MobileNav({ variant, userPlan }: Props) {
 
   const links = variant === "landing"
     ? [
-        { href: "/#compare", label: "Why us" },
+        { href: "/guides", label: "Guides" },
         { href: "/#pricing", label: "Pricing" },
+        { href: "/about", label: "About" },
+        { href: "/faq", label: "FAQ" },
         { href: "/developers", label: "API" },
         { href: "/login", label: "Sign in" },
         { href: "/register", label: "Sign up", primary: true },

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TopNav } from "@/components/TopNav";
-import { SiteFooter } from "@/components/SiteFooter";
+import { GuideShell } from "@/components/GuideShell";
 import { SITE_URL } from "@/lib/site";
-import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
-  title: "How to Get Clean Plates from AI Video",
+  title: "How to Get Clean Plates from AI Video — Editor Workflow",
   description:
-    "Stop roto-scoping AI video watermarks. Learn how to extract timeline-ready clean plates from Veo, Sora, and Runway clips for Premiere Pro and DaVinci Resolve.",
+    "A practical post-production workflow for turning Veo, Gemini, Sora, and Runway clips into timeline-ready clean plates for Premiere Pro, DaVinci Resolve, and Final Cut.",
   alternates: { canonical: "/guides/clean-plates-from-ai-video" },
   keywords: [
     "clean plates AI video",
@@ -26,48 +24,154 @@ export const metadata: Metadata = {
 
 export default function CleanPlatesGuidePage() {
   return (
-    <div className="lp-shell">
-      <TopNav variant="landing" />
-      <main className="lp container" id="main-content">
-        <article>
-          <header className="guide-hero">
-            <p className="lp-section-label">Workflow guide</p>
-            <h1>How to Get Clean Plates from AI Video</h1>
-            <p className="section-sub">
-              Generative models like Google Veo, OpenAI Sora, and Runway produce stunning footage — but platform overlays and rendering artifacts make the raw output unusable in professional NLEs.
-            </p>
-          </header>
+    <GuideShell
+      label="Workflow guide"
+      title="How to Get Clean Plates from AI Video"
+      subtitle="Generative models produce beautiful frames — then platform overlays make the raw export painful in an NLE. This is the editor-friendly path from download to a usable clean plate."
+      ctaTitle="Create a clean plate free"
+      ctaBody="One anonymous clean with before/after compare. Register for monthly credits when you are ready."
+      ctaLabel="Clean a clip now →"
+      related={[
+        { href: "/guides/automate-content-aware-fill-ai-video", label: "Automate Content-Aware Fill" },
+        { href: "/guides/remove-ai-video-artifacts", label: "Remove AI video artifacts" },
+        { href: "/guides/veo-watermark-remove", label: "Veo watermark remove" },
+        { href: "/guides/export-ai-video-for-tiktok-reels", label: "Export for TikTok & Reels" },
+      ]}
+    >
+      <h2>What &ldquo;clean plate&rdquo; means for AI footage</h2>
+      <p>
+        In traditional VFX, a clean plate is a version of the shot without props, logos, or elements you
+        need to replace. For AI-generated video the equivalent is usually:{" "}
+        <strong>the same generative take, without the platform watermark and without cleanup artifacts
+        that break the edit</strong>.
+      </p>
+      <p>
+        Editors do not need a philosophical debate about generative video — they need a file that drops
+        onto a Premiere Pro or DaVinci Resolve timeline, matches the intended framing, and survives
+        color and compression. That is the bar this guide targets.
+      </p>
 
-          <div className="guide-content">
-            <h2>The problem with raw AI video</h2>
-            <p>
-              When you drop a Veo or Gemini clip into Premiere Pro or DaVinci Resolve, you get more than pixels: diamond watermarks, wordmarks, and compression artifacts baked into every frame. VFX artists traditionally spend hours in After Effects with Content-Aware Fill or manual roto-scoping to create clean plates.
-            </p>
+      <h2>The problem with raw AI video in an NLE</h2>
+      <p>
+        Drop a fresh Gemini or Veo export into your project and you typically inherit more than pixels:
+      </p>
+      <ul>
+        <li>Corner diamonds or wordmarks on every frame</li>
+        <li>Compression from the generator&apos;s export path</li>
+        <li>Framing chosen for the model UI, not your delivery aspect</li>
+        <li>Occasional temporal quirks that become obvious after grading</li>
+      </ul>
+      <p>
+        Historically, assistants burned hours in After Effects: mask → Content-Aware Fill → check for
+        flicker → repeat. That workflow made sense for occasional live-action logo removal. It scales
+        poorly when you generate ten AI b-roll options per scene.
+      </p>
 
-            <h2>Manual vs automated cleanup</h2>
-            <p>
-              Content-Aware Fill guesses what pixels should look like — often leaving blur, color shifts, or temporal flicker. GenClear uses reverse-alpha blending to mathematically undo the watermark composite, recovering the original image data instead of inventing new pixels.
-            </p>
+      <h2>Manual vs automated cleanup</h2>
+      <table className="guide-table">
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Best for</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Crop in NLE</td>
+            <td>Loose landscape framing</td>
+            <td>Loses pixels; fails on 9:16</td>
+          </tr>
+          <tr>
+            <td>Content-Aware Fill / roto</td>
+            <td>One hero shot, static logo</td>
+            <td>Hours of work; temporal flicker</td>
+          </tr>
+          <tr>
+            <td>Generative inpainting removers</td>
+            <td>Stills or very short clips</td>
+            <td>Texture swimming on motion</td>
+          </tr>
+          <tr>
+            <td>Reverse-alpha blend (GenClear)</td>
+            <td>Gemini / Veo style overlays</td>
+            <td>Needs original-style export</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        GenClear recovers the underlying frame by undoing the watermark composite instead of inventing
+        pixels. For editors, that usually means fewer surprises after you hit Render.
+      </p>
 
-            <h2>Workflow for editors</h2>
-            <ol>
-              <li>Export your AI clip as MP4 or MOV (up to 1080p).</li>
-              <li>Drop it into GenClear — no account required for your first clean.</li>
-              <li>Compare before/after with the interactive slider.</li>
-              <li>Download the timeline-ready MP4 and import directly into your NLE.</li>
-            </ol>
+      <h2>Recommended editor workflow</h2>
+      <h3>1. Keep the generator export pristine</h3>
+      <p>
+        Download the highest-quality file the platform offers. Avoid screen recordings and avoid
+        re-encoding through WhatsApp or social DMs before cleanup — those paths soften the overlay and
+        the background together.
+      </p>
+      <h3>2. Clean before conforming and grading</h3>
+      <p>
+        Run GenClear on the untouched export first. Then interpret the clean file in your NLE (frame
+        rate, pixel aspect, color space). Grading a watermarked master makes QC harder and can bake
+        overlay edges into the look.
+      </p>
+      <h3>3. Verify with a purpose, not a glance</h3>
+      <p>On the GenClear before/after slider (and again on the timeline), check:</p>
+      <ul>
+        <li>Pans and subject motion near the former logo corner</li>
+        <li>High-contrast edges (text, window frames, hair)</li>
+        <li>Dark scenes where residual marks hide until you lift shadows</li>
+      </ul>
+      <h3>4. Build a reusable bin structure</h3>
+      <p>
+        A simple project layout saves teams from mixing versions:
+      </p>
+      <ul>
+        <li><code>01_ai_raw</code> — original watermarked downloads (archive only)</li>
+        <li><code>02_ai_clean</code> — GenClear outputs used on the timeline</li>
+        <li><code>03_ai_graded</code> — optional, if you pre-grade selects</li>
+      </ul>
+      <h3>5. Scale with API when volume grows</h3>
+      <p>
+        When a campaign produces dozens of AI takes, wire GenClear into a watch folder via the{" "}
+        <Link href="/developers">API</Link> so assistants never hand-upload every clip.
+      </p>
 
-            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? ""} className="guide-ad" />
+      <h2>Premiere Pro notes</h2>
+      <p>
+        Import the cleaned MP4 as you would any camera file. If Premiere reports a frame-rate mismatch,
+        interpret footage to match your sequence rather than nesting rescale effects. Prefer editing the
+        clean master and exporting a delivery encode once — not scrubbing through multiple social
+        re-encodes.
+      </p>
 
-            <div className="guide-cta card">
-              <h3 style={{ marginTop: 0 }}>Try it free — no login</h3>
-              <p className="muted">One anonymous clean with before/after compare. Register for 3 monthly credits.</p>
-              <Link href="/#upload" className="btn btn-primary btn-lg">Clean a clip now →</Link>
-            </div>
-          </div>
-        </article>
-      </main>
-      <SiteFooter />
-    </div>
+      <h2>DaVinci Resolve notes</h2>
+      <p>
+        Media Pool → timeline as usual. If you use Fusion for additional paint work, start from the
+        GenClear plate so you are not fighting the platform logo and your own paint simultaneously. For
+        deliverables, use a single render preset per platform instead of chained low-bitrate exports.
+      </p>
+
+      <h2>When you still need After Effects</h2>
+      <p>
+        Reverse blending removes known overlays. It does not fix every generative defect (warped hands,
+        morphing backgrounds, model glitches). Keep AE/Fusion for those creative fixes — just do not
+        spend the CAF budget on a logo GenClear can lift first. More on that split in{" "}
+        <Link href="/guides/automate-content-aware-fill-ai-video">Automate Content-Aware Fill</Link>.
+      </p>
+
+      <h2>Quick start checklist</h2>
+      <ol>
+        <li>Export AI clip as MP4/MOV up to 1080p.</li>
+        <li>
+          Drop it on <Link href="/#upload">GenClear</Link> — no account for the first clean.
+        </li>
+        <li>Compare before/after on motion-heavy frames.</li>
+        <li>Download and place into <code>02_ai_clean</code>.</li>
+        <li>Conform, edit, grade, then export delivery.</li>
+      </ol>
+    </GuideShell>
   );
 }

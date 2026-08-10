@@ -35,8 +35,9 @@ export function TopNav({ user: userProp, variant = "landing" }: NavProps) {
         <div className="topbar-inner lp-topbar-inner">
           <BrandLink priority />
           <nav className="nav-links nav-desktop" aria-label="Main navigation">
-            <Link href="/#compare">Why us</Link>
+            <Link href="/guides">Guides</Link>
             <Link href="/#pricing">Pricing</Link>
+            <Link href="/about">About</Link>
             <Link href="/developers">API</Link>
             {authed && (
               <>

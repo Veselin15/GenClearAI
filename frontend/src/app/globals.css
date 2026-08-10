@@ -1585,11 +1585,63 @@ a.link-accent { transition: color .15s; }
 .guide-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
 .guide-content { max-width: 720px; margin: 0 auto; }
 .guide-content h2 { margin-top: 2rem; font-size: 1.35rem; }
+.guide-content h3 { margin-top: 1.35rem; font-size: 1.1rem; color: var(--text); }
 .guide-content p, .guide-content li { line-height: 1.7; color: var(--muted); }
+.guide-content a { text-decoration: underline; text-underline-offset: 2px; }
 .guide-cta {
   margin: 40px 0; padding: 28px; text-align: center;
   border-radius: 16px; border: 1px solid rgba(20, 184, 166, 0.35);
   background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(2, 132, 199, 0.04));
+}
+.guide-related { margin: 48px 0 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.guide-related h2 { margin-top: 0; font-size: 1.15rem; }
+.guide-related ul { padding-left: 1.2rem; }
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 28px;
+  font-size: 0.92rem;
+}
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--muted);
+}
+.guide-table th { color: var(--text); font-weight: 600; }
+.guides-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding-bottom: 16px;
+}
+.guides-index-card {
+  display: block;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.guides-index-card:hover {
+  border-color: rgba(20, 184, 166, 0.45);
+  background: rgba(20, 184, 166, 0.06);
+}
+.guides-index-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.guides-index-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
 .guide-ad { margin: 32px 0; min-height: 0; }
 

@@ -10,19 +10,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "3 July 2026";
+const LAST_UPDATED = "10 August 2026";
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated={LAST_UPDATED}>
-      <p className="legal-placeholder">
-        <strong>Template notice:</strong> this page is a drafting starting point, not legal advice.
-        Replace bracketed placeholders and have it reviewed by a qualified lawyer — particularly if you
-        have users in the EU/UK (GDPR), California (CCPA/CPRA), or other regions with specific privacy
-        statutes, since obligations (e.g. appointing an EU representative, a formal Records of
-        Processing Activities document) depend on where your users and your business are located.
-      </p>
-
       <p>
         This Privacy Policy explains what data {SITE_NAME}, operated by{" "}
         <strong>Veselin Veselinov</strong> (&quot;we&quot;, &quot;us&quot;), collects when you use
@@ -91,6 +83,15 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Stripe</strong> (payments) — processes your subscription and payment details.</li>
         <li><strong>Google</strong> (OAuth) — if you choose to sign in with Google.</li>
+        <li>
+          <strong>Google AdSense</strong> (advertising) — on public marketing and guide pages, Google
+          and its partners may set cookies or use similar technologies to serve and measure ads. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            How Google uses data when you use our partners&apos; sites or apps
+          </a>{" "}
+          and our <Link href="/cookies">Cookie Policy</Link>. Uploaded videos are not used for ad
+          personalization.
+        </li>
         <li><strong>Cloudflare</strong> (network/tunnel) — routes traffic to our server and provides DDoS protection.</li>
         <li>
           Video files and processing happen on infrastructure we operate ourselves — <strong>we do not

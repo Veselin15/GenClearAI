@@ -62,12 +62,6 @@ export function StructuredData({ faq }: { faq: Faq[] }) {
           description: "Unlimited videos, priority queue, and API access.",
         },
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        ratingCount: "1200",
-        bestRating: "5",
-      },
     },
     {
       "@type": "FAQPage",

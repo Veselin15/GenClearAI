@@ -15,14 +15,6 @@ const LAST_UPDATED = "2 July 2026";
 export default function RefundPolicyPage() {
   return (
     <LegalPage title="Refund Policy" updated={LAST_UPDATED}>
-      <p className="legal-placeholder">
-        <strong>Template notice:</strong> consumer withdrawal/refund rights for digital subscriptions
-        differ significantly by country (for example, EU consumers normally have a 14-day right of
-        withdrawal for digital services, which can be lost once you expressly consent to immediate
-        performance — you must present that consent clearly at checkout if you want to rely on it). Have
-        this section reviewed by a lawyer for every country you sell into.
-      </p>
-
       <p>
         This policy explains how cancellations and refunds work for {SITE_NAME} Pro subscriptions. It
         applies alongside our <Link href="/terms">Terms of Service</Link>.

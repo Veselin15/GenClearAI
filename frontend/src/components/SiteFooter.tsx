@@ -19,15 +19,16 @@ export function SiteFooter() {
           <Link href="/register">Get started</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/#features">Features</Link>
-          <Link href="/#faq">FAQ</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/about">About</Link>
         </div>
         <div className="footer-links">
           <strong className="lp-footer-heading">Guides</strong>
+          <Link href="/guides">All guides</Link>
           <Link href="/guides/veo-watermark-remove">Veo watermark remove</Link>
           <Link href="/guides/gemini-video-watermark-remove">Gemini video watermark remove</Link>
           <Link href="/guides/clean-plates-from-ai-video">Clean plates from AI video</Link>
-          <Link href="/guides/remove-ai-video-artifacts">Remove AI artifacts</Link>
-          <Link href="/guides/automate-content-aware-fill-ai-video">Automate Content-Aware Fill</Link>
+          <Link href="/guides/export-ai-video-for-tiktok-reels">Export for TikTok &amp; Reels</Link>
         </div>
         <div className="footer-links">
           <strong className="lp-footer-heading">Developers</strong>

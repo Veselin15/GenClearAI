@@ -88,6 +88,21 @@ curl -L -o clean.mp4 "https://your-domain/v1/jobs/JOB_ID/download?token=..."`}</
           </p>
         </div>
 
+        <div className="card docs-block">
+          <h3>Agency pipeline pattern</h3>
+          <p className="muted" style={{ fontSize: ".94rem", lineHeight: 1.65 }}>
+            A common setup: watch a shared <code>ai_raw/</code> folder, POST each new MP4 to{" "}
+            <code>/v1/jobs</code>, store the job id in your CMS, and on webhook completion download the
+            clean file into <code>ai_clean/</code> for editors. Combine with the{" "}
+            <Link href="/guides/clean-plates-from-ai-video">clean plates guide</Link> for bin naming that
+            survives handoffs between producers and post.
+          </p>
+          <p className="muted" style={{ fontSize: ".94rem", lineHeight: 1.65, marginBottom: 0 }}>
+            Rate limits and plan entitlements follow your account (Pro for unlimited + priority). Create
+            keys under <Link href="/account">Account</Link> after you subscribe.
+          </p>
+        </div>
+
         <div className="card docs-block docs-cta">
           <div>
             <h3>Interactive OpenAPI</h3>

@@ -5,12 +5,12 @@ import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: `Cookies used by ${SITE_NAME}.`,
+  description: `Cookies used by ${SITE_NAME}, including strictly necessary cookies and Google AdSense advertising cookies.`,
   alternates: { canonical: "/cookies" },
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "2 July 2026";
+const LAST_UPDATED = "10 August 2026";
 
 const COOKIES = [
   {
@@ -36,23 +36,18 @@ const COOKIES = [
 export default function CookiesPage() {
   return (
     <LegalPage title="Cookie Policy" updated={LAST_UPDATED}>
-      <p className="legal-placeholder">
-        <strong>Template notice:</strong> this reflects the cookies our codebase actually sets today.
-        If you add analytics, advertising, or any non-essential tracking script later, update this table
-        and add a consent banner before those cookies load — strictly-necessary cookies (like the ones
-        below) generally do not require consent under GDPR/ePrivacy, but analytics/marketing cookies do.
-      </p>
-
       <p>
-        This policy explains the cookies {SITE_NAME} sets in your browser and why. It should be read
-        together with our <Link href="/privacy">Privacy Policy</Link>.
+        This policy explains the cookies {SITE_NAME} sets in your browser and cookies that third parties
+        may set when you visit public pages. It should be read together with our{" "}
+        <Link href="/privacy">Privacy Policy</Link>.
       </p>
 
       <h2 id="what">1. What cookies we use</h2>
       <p>
-        We currently use only <strong>strictly necessary</strong> cookies — small pieces of data stored
-        in your browser that are required for the Service to function. We do not use advertising
-        cookies, and we do not use third-party analytics cookies on the site.
+        We use <strong>strictly necessary</strong> cookies for the Service to function (sign-in, guest
+        free-clean limits, and OAuth security). On public marketing and guide pages we may also show
+        ads served by <strong>Google AdSense</strong>, which can set advertising / measurement cookies
+        as described below.
       </p>
 
       <table style={{ width: "100%", borderCollapse: "collapse", margin: "16px 0 28px" }}>
@@ -74,7 +69,30 @@ export default function CookiesPage() {
         </tbody>
       </table>
 
-      <h2 id="third-party">2. Cookies set by third parties</h2>
+      <h2 id="adsense">2. Google AdSense cookies</h2>
+      <p>
+        When AdSense is active, Google and its partners may place and read cookies (or use similar
+        technologies such as web beacons and IP-based signals) to serve ads, limit how often you see an
+        ad, and measure ad performance on our public pages. These technologies may collect information
+        about your visits to this and other sites. We do not use your uploaded video files for advertising.
+      </p>
+      <p>
+        Learn how Google uses data when you use partner sites:{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          policies.google.com/technologies/partner-sites
+        </a>
+        . You can manage ad personalization via{" "}
+        <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+          Google Ads Settings
+        </a>{" "}
+        and, where available, industry opt-out tools such as the{" "}
+        <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">
+          Digital Advertising Alliance
+        </a>
+        .
+      </p>
+
+      <h2 id="third-party">3. Other cookies set by third parties</h2>
       <p>
         If you go through checkout, <strong>Stripe</strong> may set its own cookies on the Stripe-hosted
         checkout and billing-portal pages (outside our domain) for fraud prevention and to run their
@@ -87,21 +105,22 @@ export default function CookiesPage() {
         </a>.
       </p>
 
-      <h2 id="manage">3. Managing cookies</h2>
+      <h2 id="manage">4. Managing cookies</h2>
       <p>
-        Because we only use strictly-necessary cookies, disabling them will break core functionality
-        (you won&apos;t be able to stay signed in or use the anonymous free-clean tier). You can still
-        clear or block cookies at any time from your browser settings, but expect some features to stop
-        working.
+        Strictly-necessary cookies are required for sign-in and the anonymous free-clean tier. Blocking
+        them will break those features. You can clear or block cookies from your browser settings at any
+        time, and use the Google / industry controls above for advertising preferences. Where required by
+        law (for example under ePrivacy/GDPR for non-essential cookies), we will request consent before
+        non-essential advertising cookies are set.
       </p>
 
-      <h2 id="changes">4. Changes to this policy</h2>
+      <h2 id="changes">5. Changes to this policy</h2>
       <p>
-        If we start using analytics or marketing cookies in the future, we will update this page and
-        request consent where required before those cookies are set.
+        If we change how cookies are used, we will update this page with a new &quot;Last updated&quot;
+        date.
       </p>
 
-      <h2 id="contact">5. Contact</h2>
+      <h2 id="contact">6. Contact</h2>
       <p>
         Questions about cookies can be sent to{" "}
         <a href="mailto:privacy@genclear.net">privacy@genclear.net</a>.

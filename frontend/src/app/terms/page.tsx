@@ -15,13 +15,6 @@ const LAST_UPDATED = "3 July 2026";
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of Service" updated={LAST_UPDATED}>
-      <p className="legal-placeholder">
-        <strong>Template notice:</strong> this page is a drafting starting point, not legal advice.
-        Replace every bracketed placeholder (legal entity name, jurisdiction, contact details) and have
-        it reviewed by a qualified lawyer for your country before relying on it — especially the
-        consumer-rights, refund, and liability sections, which vary by jurisdiction.
-      </p>
-
       <p>
         These Terms of Service (&quot;Terms&quot;) govern your access to and use of {SITE_NAME}{" "}
         (the &quot;Service&quot;), operated by <strong>Veselin Veselinov</strong>, an
