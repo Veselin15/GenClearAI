@@ -1,5 +1,7 @@
 # GenClear — Watermark Removal Service
 
+🌐 **Live Website:** [https://genclear.net](https://genclear.net)
+
 A production-ready watermark removal platform wrapping the [VeoWatermarkRemover](https://github.com/allenk/VeoWatermarkRemover)
 CLI (`v0.6.4-demo`). Users upload Veo/Gemini clips, jobs are queued via Celery, processed one at a time,
 and results are delivered through a modern Next.js UI, signed download links, or webhooks.
