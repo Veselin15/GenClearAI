@@ -1645,6 +1645,8 @@ a.link-accent { transition: color .15s; }
 }
 .guide-ad { margin: 32px 0; min-height: 0; }
 .adsterra-banner { text-align: center; }
+.page-top-ad { margin: 12px auto 0; padding: 0 16px; }
+.footer-native-ad { margin: 40px auto 24px; }
 .adsterra-label { display: block; margin-bottom: 4px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #7a8594); opacity: 0.7; }
 
 /* Scrollbar styling (Webkit) */

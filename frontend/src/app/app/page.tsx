@@ -3,6 +3,7 @@ import { Dashboard } from "@/components/Dashboard";
 import type { User } from "@/lib/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 async function fetchMe(cookie: string): Promise<User | null> {
   const base = process.env.INTERNAL_API_URL ?? "http://api:8000";
@@ -29,6 +30,7 @@ export default async function AppPage() {
   return (
     <div className="app-shell">
       <TopNav user={user} variant="app" />
+      <AdsterraBanner className="page-top-ad" />
       <Dashboard initialUser={user} />
     </div>
   );

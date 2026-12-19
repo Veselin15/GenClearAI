@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader } from "@/components/PageHeader";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 const ENDPOINTS = [
   {
@@ -46,6 +47,7 @@ export default function DevelopersPage() {
   return (
     <div className="lp-shell">
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="page container docs-page">
         <PageHeader
           title="API documentation"

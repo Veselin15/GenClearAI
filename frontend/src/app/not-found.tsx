@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export default function NotFound() {
   return (
     <div className="lp-shell">
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="not-found">
         <div className="container center">
           <p className="lp-hero-eyebrow">404</p>

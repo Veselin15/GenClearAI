@@ -14,6 +14,7 @@ import { QualityPledge } from "@/components/QualityPledge";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site";
 import { SITE_FAQ } from "@/lib/faq";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export const metadata: Metadata = {
   title: {
@@ -47,6 +48,7 @@ export default function HomePage() {
       <StructuredData faq={FAQ} />
       <AnnouncementBar />
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <ActivityTicker />
       <main className="lp" id="main-content">
         <LandingHero />

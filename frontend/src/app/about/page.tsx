@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export const metadata: Metadata = {
   title: "About GenClear — AI Video Watermark Removal",
@@ -20,6 +21,7 @@ export default function AboutPage() {
   return (
     <div className="lp-shell">
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="lp container" id="main-content">
         <article>
           <header className="guide-hero">

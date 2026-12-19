@@ -4,6 +4,7 @@ import { ToastProvider } from "@/components/Toast";
 import { ShortcutHelp } from "@/components/ShortcutHelp";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import { AdsterraGlobalScripts } from "@/components/AdsterraExtras";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -90,6 +91,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
             </Script>
           </>
         )}
+        <AdsterraGlobalScripts />
         <ToastProvider>
           {children}
           <ShortcutHelp />

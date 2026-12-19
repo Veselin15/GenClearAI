@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { AdsterraNative } from "@/components/AdsterraExtras";
 
 export function SiteFooter() {
   return (
+    <>
+    <AdsterraNative className="container footer-native-ad" />
     <footer className="footer site-footer lp-footer">
       <div className="container footer-grid">
         <div className="lp-footer-brand">
@@ -51,5 +54,6 @@ export function SiteFooter() {
         © {new Date().getFullYear()} GenClear · Built for creators who ship
       </div>
     </footer>
+    </>
   );
 }

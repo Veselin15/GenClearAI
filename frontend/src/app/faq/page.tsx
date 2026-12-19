@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SITE_FAQ } from "@/lib/faq";
 import { SITE_URL } from "@/lib/site";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export const metadata: Metadata = {
   title: "FAQ — GenClear Watermark Removal",
@@ -24,6 +25,7 @@ export default function FaqPage() {
   return (
     <div className="lp-shell">
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="lp container" id="main-content">
         <header className="guide-hero">
           <p className="lp-section-label">Help</p>

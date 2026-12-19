@@ -12,6 +12,7 @@ import { CardTitle } from "@/components/CardTitle";
 import { CreatorLevel } from "@/components/CreatorLevel";
 import { useToast } from "@/components/Toast";
 import type { UserSummary } from "@/lib/types";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export default function AccountPage() {
   const { toast } = useToast();
@@ -131,6 +132,7 @@ export default function AccountPage() {
   return (
     <div className="app-shell">
       <TopNav user={user} variant="app" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="page container">
         <PageHeader title="Account" subtitle="Manage your profile, plan, API access, and referrals." />
 

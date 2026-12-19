@@ -30,6 +30,7 @@ export function GuideShell({
   return (
     <div className="lp-shell">
       <TopNav variant="landing" />
+      <AdsterraBanner className="page-top-ad" />
       <main className="lp container" id="main-content">
         <article>
           <header className="guide-hero">
@@ -37,6 +38,8 @@ export function GuideShell({
             <h1>{title}</h1>
             <p className="section-sub">{subtitle}</p>
           </header>
+
+          <AdsterraBanner variant="rectangle" className="guide-ad" />
 
           <div className="guide-content">
             {children}
