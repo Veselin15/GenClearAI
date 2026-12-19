@@ -3,17 +3,18 @@
 import { useEffect, useState } from "react";
 
 /**
- * Adsterra display banner, isolated in a sandboxed iframe.
+ * Adsterra display banner, rendered in its own iframe document.
  *
  * Configured entirely by build-time env vars; renders nothing until set:
  *   NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE  script URL from the Adsterra code minus the key, e.g. https://bauval.org/22
  *   NEXT_PUBLIC_ADSTERRA_BANNER_728   key of the 728×90 banner (desktop / tablet)
  *   NEXT_PUBLIC_ADSTERRA_BANNER_320   key of the 320×50 banner (phones)
  *
- * Why the sandbox: Adsterra's atOptions code uses a page-global variable (two
- * banners on one page clobber each other), and its demand can include
- * redirect-style ads. Each banner gets its own opaque-origin iframe that may
- * open a new tab when clicked but can never navigate or script the host page.
+ * Why an iframe: Adsterra's atOptions code uses a page-global variable and
+ * parser-inserted scripts, so each banner gets a fresh srcdoc document where
+ * the official snippet runs exactly as on a static page. It is deliberately
+ * NOT sandboxed: Adsterra's script needs storage and cookie access, which an
+ * opaque-origin sandbox denies, and with the sandbox no ads were served.
  */
 const SCRIPT_BASE = (process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE?.trim() || "").replace(/\/+$/, "");
 const BANNERS = {
@@ -56,7 +57,6 @@ export function AdsterraBanner({ className }: { className?: string }) {
         width={width}
         height={height}
         srcDoc={bannerDoc(key, width, height)}
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         style={{ border: 0, maxWidth: "100%", display: "block", margin: "0 auto" }}
