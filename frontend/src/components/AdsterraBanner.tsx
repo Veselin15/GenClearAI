@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Adsterra display banner, isolated in a sandboxed iframe.
  *
  * Configured entirely by build-time env vars; renders nothing until set:
- *   NEXT_PUBLIC_ADSTERRA_HOST         script host from the Adsterra code, e.g. www.highperformanceformat.com
+ *   NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE  script URL from the Adsterra code minus the key, e.g. https://bauval.org/22
  *   NEXT_PUBLIC_ADSTERRA_BANNER_728   key of the 728×90 banner (desktop / tablet)
  *   NEXT_PUBLIC_ADSTERRA_BANNER_320   key of the 320×50 banner (phones)
  *
@@ -15,19 +15,19 @@ import { useEffect, useState } from "react";
  * redirect-style ads. Each banner gets its own opaque-origin iframe that may
  * open a new tab when clicked but can never navigate or script the host page.
  */
-const HOST = process.env.NEXT_PUBLIC_ADSTERRA_HOST?.trim() || "";
+const SCRIPT_BASE = (process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE?.trim() || "").replace(/\/+$/, "");
 const BANNERS = {
   wide: { key: process.env.NEXT_PUBLIC_ADSTERRA_BANNER_728?.trim() || "", width: 728, height: 90 },
   narrow: { key: process.env.NEXT_PUBLIC_ADSTERRA_BANNER_320?.trim() || "", width: 320, height: 50 },
 } as const;
 
 const SAFE_KEY = /^[a-f0-9]{16,64}$/i;
-const SAFE_HOST = /^[a-z0-9.-]+$/i;
+const SAFE_BASE = /^https:\/\/[a-z0-9.-]+(\/[a-z0-9_-]+)*$/i;
 
 function bannerDoc(key: string, width: number, height: number) {
   return `<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style></head><body>
 <script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};</script>
-<script src="https://${HOST}/${key}/invoke.js"></script>
+<script data-cfasync="false" src="${SCRIPT_BASE}/${key}"></script>
 </body></html>`;
 }
 
@@ -42,7 +42,7 @@ export function AdsterraBanner({ className }: { className?: string }) {
     return () => mq.removeEventListener("change", pick);
   }, []);
 
-  if (!SAFE_HOST.test(HOST)) return null;
+  if (!SAFE_BASE.test(SCRIPT_BASE)) return null;
   if (!size) return null;
   const { key, width, height } = BANNERS[size];
   if (!SAFE_KEY.test(key)) return null;
