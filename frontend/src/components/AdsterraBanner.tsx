@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+/**
+ * Adsterra display banner, isolated in a sandboxed iframe.
+ *
+ * Configured entirely by build-time env vars; renders nothing until set:
+ *   NEXT_PUBLIC_ADSTERRA_HOST         script host from the Adsterra code, e.g. www.highperformanceformat.com
+ *   NEXT_PUBLIC_ADSTERRA_BANNER_728   key of the 728×90 banner (desktop / tablet)
+ *   NEXT_PUBLIC_ADSTERRA_BANNER_320   key of the 320×50 banner (phones)
+ *
+ * Why the sandbox: Adsterra's atOptions code uses a page-global variable (two
+ * banners on one page clobber each other), and its demand can include
+ * redirect-style ads. Each banner gets its own opaque-origin iframe that may
+ * open a new tab when clicked but can never navigate or script the host page.
+ */
+const HOST = process.env.NEXT_PUBLIC_ADSTERRA_HOST?.trim() || "";
+const BANNERS = {
+  wide: { key: process.env.NEXT_PUBLIC_ADSTERRA_BANNER_728?.trim() || "", width: 728, height: 90 },
+  narrow: { key: process.env.NEXT_PUBLIC_ADSTERRA_BANNER_320?.trim() || "", width: 320, height: 50 },
+} as const;
+
+const SAFE_KEY = /^[a-f0-9]{16,64}$/i;
+const SAFE_HOST = /^[a-z0-9.-]+$/i;
+
+function bannerDoc(key: string, width: number, height: number) {
+  return `<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style></head><body>
+<script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};</script>
+<script src="https://${HOST}/${key}/invoke.js"></script>
+</body></html>`;
+}
+
+export function AdsterraBanner({ className }: { className?: string }) {
+  const [size, setSize] = useState<keyof typeof BANNERS | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 760px)");
+    const pick = () => setSize(mq.matches && BANNERS.wide.key ? "wide" : BANNERS.narrow.key ? "narrow" : "wide");
+    pick();
+    mq.addEventListener("change", pick);
+    return () => mq.removeEventListener("change", pick);
+  }, []);
+
+  if (!SAFE_HOST.test(HOST)) return null;
+  if (!size) return null;
+  const { key, width, height } = BANNERS[size];
+  if (!SAFE_KEY.test(key)) return null;
+
+  return (
+    <aside aria-label="Advertisement" className={`adsterra-banner ${className ?? ""}`.trim()}>
+      <span className="adsterra-label">Advertisement</span>
+      <iframe
+        key={key}
+        title="Advertisement"
+        width={width}
+        height={height}
+        srcDoc={bannerDoc(key, width, height)}
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        style={{ border: 0, maxWidth: "100%", display: "block", margin: "0 auto" }}
+      />
+    </aside>
+  );
+}

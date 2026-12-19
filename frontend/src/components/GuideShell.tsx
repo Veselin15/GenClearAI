@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { AdSlot } from "@/components/AdSlot";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 export type RelatedGuide = { href: string; label: string };
 
@@ -41,7 +41,7 @@ export function GuideShell({
           <div className="guide-content">
             {children}
 
-            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GUIDE ?? ""} className="guide-ad" />
+            <AdsterraBanner className="guide-ad" />
 
             <div className="guide-cta card">
               <h3 style={{ marginTop: 0 }}>{ctaTitle}</h3>
