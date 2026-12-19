@@ -30,6 +30,8 @@ export function SiteFooter() {
           <Link href="/guides">All guides</Link>
           <Link href="/guides/veo-watermark-remove">Veo watermark remove</Link>
           <Link href="/guides/gemini-video-watermark-remove">Gemini video watermark remove</Link>
+          <Link href="/guides/download-veo-video-without-watermark">Veo 3 without watermark</Link>
+          <Link href="/guides/what-is-synthid">What is SynthID?</Link>
           <Link href="/guides/clean-plates-from-ai-video">Clean plates from AI video</Link>
           <Link href="/guides/export-ai-video-for-tiktok-reels">Export for TikTok &amp; Reels</Link>
         </div>

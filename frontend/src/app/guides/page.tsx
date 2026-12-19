@@ -29,6 +29,26 @@ const GUIDES = [
     blurb: "Wordmark vs diamond, method comparison, and editor troubleshooting.",
   },
   {
+    href: "/guides/download-veo-video-without-watermark",
+    title: "Download Veo 3 video without a watermark",
+    blurb: "Plan, API and cleanup options — what actually works for clips you already have.",
+  },
+  {
+    href: "/guides/google-flow-watermark-remove",
+    title: "Google Flow watermark remove",
+    blurb: "Export the best source from Flow and clean the Veo mark without regenerating.",
+  },
+  {
+    href: "/guides/remove-gemini-watermark-on-phone",
+    title: "Remove the watermark on iPhone & Android",
+    blurb: "Save, clean and post from the mobile browser — no app install.",
+  },
+  {
+    href: "/guides/what-is-synthid",
+    title: "What is SynthID?",
+    blurb: "Google's invisible AI watermark vs the visible logo, and what removers can do.",
+  },
+  {
     href: "/guides/ai-video-watermark-comparison",
     title: "Gemini vs Veo watermarks",
     blurb: "Side-by-side differences and a single cleanup workflow for mixed bins.",
