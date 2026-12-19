@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { TopNav } from "@/components/TopNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageHeader } from "@/components/PageHeader";
 import { AdsterraBanner } from "@/components/AdsterraBanner";
+
+export const metadata: Metadata = {
+  title: "Developer API — Remove AI Video Watermarks Programmatically",
+  description:
+    "GenClear REST API: upload a clip, poll job status and download the cleaned video. Endpoints, auth and examples for automating AI video watermark removal.",
+  alternates: { canonical: "/developers" },
+};
 
 const ENDPOINTS = [
   {
